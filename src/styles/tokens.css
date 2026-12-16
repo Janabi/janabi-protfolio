@@ -1,0 +1,106 @@
+/* Hallmark · genre: modern-minimal · macrostructure: Marquee Hero · theme: studied-DNA (source: "Abdulrahman Al-Janabi — Portfolio.html", the owner's own design)
+ * paper oklch(100% 0 0) / dark oklch(17.3% 0.022 161.8) · accent oklch(64.3% 0.157 155.6) green · display Space Grotesk + body Inter + mono JetBrains Mono
+ * enrichment: interactive three.js laptop (drag to turn, click to take apart) · nav: N5 floating pill · footer: Ft2 inline single line
+ * Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4
+ */
+
+/* Every colour, face, size, space, easing and radius the page uses.
+   Components reference these by name; no raw values outside this file. */
+:root {
+  color-scheme: light dark;
+
+  /* Colour: values converted 1:1 from the original hex design to OKLCH. */
+  --color-paper: light-dark(oklch(100% 0 0), oklch(17.3% 0.022 161.8));
+  --color-ink: light-dark(oklch(15.2% 0.011 285.1), oklch(96.3% 0.01 155.1));
+  --color-muted: light-dark(oklch(48% 0.015 275.8), oklch(74.6% 0.026 160.4));
+  --color-rule: light-dark(oklch(92.5% 0.006 264.5), oklch(29.9% 0.035 161.6));
+  --color-rule-strong: light-dark(oklch(84.1% 0.009 258.3), oklch(38% 0.035 161.6));
+  --color-mist: light-dark(oklch(97.1% 0.02 164.6), oklch(24.1% 0.038 159.8));
+  --color-accent: oklch(64.3% 0.157 155.6);
+  /* Accent as text on paper: 5.4:1 on white. */
+  --color-accent-ink: light-dark(oklch(51% 0.123 156.2), oklch(79.7% 0.165 158.9));
+  /* Accent as a filled surface under white text: 5.4:1. The original #00a862 fill measured 3.1:1. */
+  --color-accent-deep: oklch(51% 0.123 156.2);
+  --color-accent-deep-hover: oklch(45% 0.11 156.2);
+  --color-accent-bright: oklch(79.7% 0.165 158.9);
+  --color-on-accent: oklch(100% 0 0);
+  /* A white control on the accent, hovered: accent-deep text on it still reads 4.6:1. */
+  --color-on-accent-hover: oklch(93% 0.03 160);
+  /* 5.4:1 on white, 5:1 on mist, 3.5:1 on the dark skills band */
+  --color-focus: var(--color-accent-ink);
+
+  /* The always-dark surfaces: the skills band and the project illustrations. */
+  --color-night: oklch(15.2% 0.011 285.1);
+  --color-night-ink: oklch(96.3% 0.01 155.1);
+  --color-night-muted: oklch(74.6% 0.026 160.4);
+  --color-art: oklch(17.5% 0.012 163);
+  --color-art-cell: oklch(33.3% 0.022 163.3);
+  --color-art-cell-2: oklch(38.5% 0.02 163);
+  --color-art-line: oklch(45% 0.02 160);
+
+  /* The chatbot dock: neutral greys rather than the page's green-tinted dark, so it reads
+     as a tool floating over the page. Dark values sampled from the reference recording. */
+  --color-dock: light-dark(oklch(100% 0 0), oklch(32% 0.002 106));
+  --color-dock-hover: light-dark(oklch(96% 0.002 106), oklch(38% 0.002 106));
+  --color-dock-raised: light-dark(oklch(94% 0.002 106), oklch(43% 0.002 106));
+  --color-dock-ink: light-dark(oklch(15.2% 0.011 285.1), oklch(95% 0.002 106));
+  --color-dock-muted: light-dark(oklch(48% 0.015 275.8), oklch(74% 0.002 106));
+  --color-dock-rule: light-dark(oklch(90% 0.004 264), oklch(39% 0.002 106));
+  /* Destructive actions, under white text: 5:1. */
+  --color-danger: oklch(53% 0.19 27);
+  --color-danger-hover: oklch(48% 0.18 27);
+  --color-scrim: oklch(0% 0 0 / 0.5);
+
+  /* Type: the three faces of the original design. */
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --text-xs: 0.8125rem;   /* 13px: tags, notes */
+  --text-sm: 0.875rem;    /* 14px: meta */
+  --text-base: 1rem;      /* 16px: body */
+  --text-md: 1.125rem;    /* 18px: lede */
+  --text-lg: 1.5rem;      /* 24px: item headings */
+  --text-xl: clamp(2rem, 4.2vw + 0.5rem, 3.25rem);      /* section headings */
+  --text-display: clamp(2.375rem, 4.4vw + 0.6rem, 4.5rem); /* hero, 51 chars */
+  --text-statement: clamp(2.75rem, 7vw, 5.25rem);       /* closing line */
+
+  /* Space: 4-point scale. */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+  --space-gutter: clamp(1rem, 4vw, 2.5rem);
+  /* Sections breathe differently on purpose: tighter for lists, wider for statements. */
+  --space-section-s: clamp(3.5rem, 7vw, 6rem);
+  --space-section: clamp(4.5rem, 9vw, 7.5rem);
+  --space-section-l: clamp(5.5rem, 12vw, 10rem);
+
+  --measure: 68ch;
+  --page-max: 77.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  --radius-card: 1.125rem;
+  --radius-art: 0.75rem;
+  --radius-pill: 999px;
+  --radius-control: 0.5rem;
+  --rule: 1px solid var(--color-rule);
+  --shadow-float: 0 1px 2px oklch(15% 0.011 285 / 0.06), 0 8px 24px -12px oklch(15% 0.011 285 / 0.18);
+  --shadow-dock:
+    0 1px 2px light-dark(oklch(15% 0.011 285 / 0.08), oklch(0% 0 0 / 0.2)),
+    0 12px 32px -10px light-dark(oklch(15% 0.011 285 / 0.22), oklch(0% 0 0 / 0.55));
+}
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }

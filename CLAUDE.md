@@ -1,65 +1,47 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code when working in this repository.
 
-## Project Overview
+## Project
 
-This is a personal portfolio website built with React (version 17.0.2) using Create React App. It's a standard React project with the default CRA structure and configuration.
+Personal portfolio of Abdulrahman Al-Janabi. One page, React 19 + Vite, pre-rendered to
+static HTML at build time for SEO, deployed to GitHub Pages from the `gh-pages` branch.
 
-## Development Commands
+## Commands
 
-### Essential Commands
-- `npm start` - Starts the development server on localhost:3000 with hot reloading
-- `npm test` - Runs the test suite in interactive watch mode
-- `npm run build` - Creates an optimized production build in the `/build` folder
-- `npm run eject` - Ejects from Create React App (one-way operation, avoid unless necessary)
+- `npm run dev`: dev server (http://localhost:5173/janabi-protfolio/)
+- `npm run build`: `vite build`, then an SSR build of `src/entry-server.jsx`, then
+  `scripts/prerender.js` injects the rendered HTML into `build/index.html` and writes
+  `sitemap.xml` and `robots.txt`
+- `npm run preview`: serve `build/`
+- `npm test`: Vitest (`src/App.test.jsx`, `chat/handler.test.js`)
+- `npm run og`: regenerate `public/og-image.png` and icons (needs local Chrome, macOS `sips`)
+- `npm run deploy`: build and publish to `gh-pages`
 
-### Testing
-- Run all tests: `npm test`
-- Tests use Jest and React Testing Library
-- Test files follow the pattern `*.test.js` or are located in `__tests__` folders
+## Architecture
 
-## Project Structure
+- Content lives in `src/data/profile.js`. Components render it; `src/seo.js` turns it into
+  meta tags and JSON-LD, injected into `index.html` by a small plugin in `vite.config.js`.
+- `site.config.js` holds `SITE_URL`; Vite's `base` and every absolute URL derive from it.
+- `src/entry-client.jsx` hydrates when the root has pre-rendered markup, otherwise renders
+  (dev mode).
+- The hero's three.js scene (`src/three/laptopScene.js`) is loaded with `import()` inside a
+  `useEffect` and returns `dispose()`; keep it free of module-level side effects so the SSR
+  build and React StrictMode stay clean.
+- Anything that must differ between server and client (timers, `matchMedia`, three.js)
+  belongs in `useEffect`, or hydration will mismatch.
+- Chatbot: `chat/handler.js` (web-standard Request/Response) holds the OpenRouter call and
+  the system prompt; it runs in `chat/worker.js` (Cloudflare Worker, production) and in a
+  dev-only middleware in `vite.config.js` (key from `.env`). `chat/resume.md` is its only
+  knowledge. Never put the key in client code or a `VITE_` variable. `src/components/Chat.jsx`
+  renders only when `CHAT_API_URL` (site.config.js) is set, or in dev.
 
-This is a standard Create React App structure:
+## Design rules
 
-```
-src/
-├── App.js          # Main App component
-├── App.css         # App-specific styles
-├── App.test.js     # App component tests
-├── index.js        # React app entry point
-├── index.css       # Global styles
-├── logo.svg        # React logo asset
-├── reportWebVitals.js  # Performance monitoring
-└── setupTests.js   # Test configuration
-
-public/
-├── index.html      # Main HTML template
-├── favicon.ico     # Site favicon
-├── manifest.json   # PWA manifest
-└── robots.txt      # SEO robots file
-```
-
-## Architecture Notes
-
-- **Single Page Application**: Uses React without routing (currently shows default CRA content)
-- **Styling**: Uses CSS files (App.css, index.css) - no CSS frameworks detected
-- **State Management**: Currently uses React's built-in state management
-- **Testing**: Jest + React Testing Library setup via CRA
-- **Build Tool**: Webpack via react-scripts (hidden by CRA)
-
-## Key Files
-
-- `src/App.js` - Main application component that needs to be customized for the portfolio
-- `src/index.js` - Application entry point with React.StrictMode enabled
-- `package.json` - Dependencies and scripts configuration
-- `public/index.html` - HTML template that loads the React app
-
-## Development Notes
-
-- This appears to be a fresh Create React App installation that needs portfolio content
-- The project uses React 17.0.2 (older version, consider upgrading)
-- ESLint is configured with react-app rules
-- No TypeScript configuration detected - uses JavaScript
-- No custom webpack configuration (uses CRA defaults)
+- Design source: the owner's single-file design (white studio look, green accent, Space
+  Grotesk / Inter / JetBrains Mono, 3D laptop hero). Tokens are in `src/styles/tokens.css`,
+  stamped with the Hallmark macrostructure; components reference tokens only, never raw
+  colours or font names.
+- Filled green surfaces under white text use `--color-accent-deep` (5.4:1); the brighter
+  `--color-accent` is for dots, bars and highlights only.
+- Keep one `h1` (name + role + headline). Section headings are `h2`.

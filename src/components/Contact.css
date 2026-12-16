@@ -1,0 +1,40 @@
+/* Ft5-style closing statement on the deep accent, then a one-line footer. */
+.contact {
+  padding: var(--space-section-l) 0 var(--space-section);
+  background: var(--color-accent-deep);
+  color: var(--color-on-accent);
+}
+.contact .wrap { display: grid; gap: var(--space-md); justify-items: start; }
+.contact h2 { font-size: var(--text-statement); max-width: 14ch; }
+.contact p { margin: 0; font-size: var(--text-md); }
+.contact address { font-style: normal; font-size: var(--text-md); font-variant-numeric: tabular-nums; }
+.contact address a { text-decoration-thickness: 1px; }
+
+.cl { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-2xs); }
+.cl a,
+.cl button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 var(--space-md);
+  border: 1.5px solid var(--color-on-accent);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-on-accent);
+  font: 600 var(--text-base) / 1 var(--font-body);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+/* White pills take the section's own green as their text, in both themes. */
+.cl .cl__fill { min-width: 9.5rem; justify-content: center; background: var(--color-on-accent); color: var(--color-accent-deep); }
+@media (hover: hover) and (pointer: fine) {
+  .cl a:hover { background: var(--color-on-accent); color: var(--color-accent-deep); }
+  .cl .cl__fill:hover { background: var(--color-on-accent-hover); }
+}
+.cl a:active, .cl button:active { transform: translateY(1px); }
+.contact :focus-visible { outline-color: var(--color-on-accent); }
+
+.foot { padding: var(--space-lg) 0; color: var(--color-muted); font-size: var(--text-sm); border-top: var(--rule); }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs); }

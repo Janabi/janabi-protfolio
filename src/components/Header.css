@@ -1,87 +1,151 @@
-.header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  padding: 60px 0;
-  text-align: center;
-}
-
-.header-content {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-.profile-info {
-  margin-bottom: 40px;
-}
-
-.name {
-  font-size: 3rem;
-  font-weight: 700;
-  margin-bottom: 10px;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-.title {
-  font-size: 1.5rem;
-  font-weight: 400;
-  margin-bottom: 10px;
-  opacity: 0.9;
-}
-
-.location {
-  font-size: 1.2rem;
-  opacity: 1;
-  color: #ffd700;
-  font-weight: 600;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-}
-
-.contact-info {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 30px;
-}
-
-.contact-item {
+/* N5 floating pill: detached from the edges, blurred, content first. */
+.nav {
+  position: fixed;
+  top: var(--space-xs);
+  inset-inline: var(--space-xs);
+  z-index: 10;
+  max-width: calc(var(--page-max) - 2 * var(--space-gutter) + 2 * var(--space-md));
+  margin-inline: auto;
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 1rem;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 3.25rem;
+  padding: 0 var(--space-2xs) 0 var(--space-md);
+  border: var(--rule);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-paper) 82%, transparent);
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow: var(--shadow-float);
 }
 
-.contact-item a {
-  color: white;
+.nav__mark {
+  font: 700 var(--text-md) / 1 var(--font-display);
+  letter-spacing: -0.01em;
   text-decoration: none;
-  transition: opacity 0.3s ease;
+  white-space: nowrap;
 }
 
-.contact-item a:hover {
-  opacity: 0.8;
-  text-decoration: underline;
+.nav__links {
+  display: flex;
+  gap: var(--space-3xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.icon {
-  font-size: 1.2rem;
+.nav__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-pill);
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
 }
+@media (hover: hover) and (pointer: fine) {
+  .nav__links a:hover { color: var(--color-ink); background: var(--color-mist); }
+}
+.nav__links a:active { background: var(--color-rule); }
 
-@media (max-width: 768px) {
-  .name {
-    font-size: 2.5rem;
-  }
-  
-  .title {
-    font-size: 1.3rem;
-  }
-  
-  .contact-info {
+/* Menu button: hidden on wide screens, three bars that cross into an X when open. */
+.nav__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav__toggle:hover { background: var(--color-mist); }
+}
+.nav__toggle:active { background: var(--color-rule); }
+
+.nav__burger,
+.nav__burger::before,
+.nav__burger::after {
+  display: block;
+  width: 1.125rem;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.nav__burger {
+  position: relative;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.nav__burger::before,
+.nav__burger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.nav__burger::before { top: -6px; }
+.nav__burger::after { top: 6px; }
+
+.nav--open .nav__toggle { background: var(--color-mist); }
+.nav--open .nav__burger { background-color: transparent; }
+.nav--open .nav__burger::before { transform: translateY(6px) rotate(45deg); }
+.nav--open .nav__burger::after { transform: translateY(-6px) rotate(-45deg); }
+
+/* Phones and small tablets: the links fold into a card that drops from the pill.
+   The breakpoint is mirrored in Header.jsx (MENU_QUERY). */
+@media (max-width: 48rem) {
+  .nav__toggle { display: inline-flex; }
+
+  .nav__links {
+    position: absolute;
+    top: calc(100% + var(--space-2xs));
+    /* -1px: offsets are measured inside the pill's border; this lines the edges up with it. */
+    inset-inline: -1px;
     flex-direction: column;
-    align-items: center;
-    gap: 15px;
+    gap: var(--space-3xs);
+    padding: var(--space-2xs);
+    border: var(--rule);
+    border-radius: var(--radius-card);
+    background: var(--color-paper);
+    box-shadow: var(--shadow-float);
+    transform-origin: top center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(calc(-1 * var(--space-2xs))) scale(0.98);
+    transition:
+      opacity var(--dur-short) var(--ease-out),
+      transform var(--dur-short) var(--ease-out),
+      visibility 0s linear var(--dur-short);
   }
-  
-  .contact-item {
-    justify-content: center;
+  .nav--open .nav__links {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
   }
+
+  .nav__links a {
+    display: flex;
+    min-height: 3rem;
+    padding: 0 var(--space-sm);
+    border-radius: var(--radius-control);
+    color: var(--color-ink);
+    font-size: var(--text-base);
+  }
+}
+
+/* Small phones: tighter pill. */
+@media (max-width: 34rem) {
+  .nav { padding-inline-start: var(--space-sm); }
+  .nav__mark { font-size: var(--text-base); }
 }

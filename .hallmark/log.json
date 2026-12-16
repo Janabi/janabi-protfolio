@@ -1,0 +1,13 @@
+[
+  {
+    "date": "2026-12-15",
+    "macrostructure": "Marquee Hero",
+    "theme": "studied-DNA",
+    "theme_source": "Abdulrahman Al-Janabi — Portfolio.html (owner's own design)",
+    "theme_axes": "light / geometric-sans / chromatic-other (green)",
+    "enrichment": "interactive three.js laptop (drag, take apart, part labels)",
+    "nav": "N5 floating pill",
+    "footer": "Ft2 inline single line",
+    "brief": "Senior full-stack engineer portfolio, ported to React + Vite with pre-rendered SEO"
+  }
+]

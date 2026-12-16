@@ -1,70 +1,99 @@
-# Getting Started with Create React App
+# Abdulrahman Al-Janabi · Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The personal site of Abdulrahman Al-Janabi, senior full-stack software engineer in Calgary, AB.
+Live at <https://janabi.github.io/janabi-protfolio/>.
 
-## Available Scripts
+The first screen is a 3D laptop built in three.js: its lid opens, the screen types the
+FastAPI matcher behind T-Vendor, and you can drag to turn it or click to take it apart.
+Below it: about, selected work, experience, skills, education and contact.
 
-In the project directory, you can run:
+## Stack
 
-### `npm start`
+- React 19, built with Vite.
+- Pre-rendered at build time: `build/index.html` already contains every heading, paragraph
+  and link, so search engines and link previews read the page without running JavaScript.
+  React then attaches to that HTML in the browser.
+- three.js r128, loaded with `import()` after the page is interactive, so it never delays
+  the first paint.
+- Space Grotesk, Inter and JetBrains Mono, self-hosted through Fontsource (no Google Fonts
+  requests).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Scripts
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Dev server at `http://localhost:5173/janabi-protfolio/` |
+| `npm run build` | Client build, server build, then `scripts/prerender.js` writes the static HTML, `sitemap.xml` and `robots.txt` into `build/` |
+| `npm run preview` | Serves `build/` at `http://localhost:4173/janabi-protfolio/` |
+| `npm test` | Vitest: checks the pre-rendered HTML, the search metadata and the chatbot server |
+| `npm run og` | Re-renders `public/og-image.png` and the icons with headless Chrome (macOS) |
+| `npm run deploy` | Builds and pushes `build/` to the `gh-pages` branch |
 
-### `npm test`
+## Where things live
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- `src/data/profile.js`: every word on the page. Edit content here.
+- `src/seo.js`: title, description, Open Graph, Twitter card and JSON-LD (`Person`,
+  `WebSite`, `ProfilePage`), all built from `profile.js`.
+- `site.config.js`: the public URL. Canonical links, the sitemap and Vite's `base` path
+  all come from it.
+- `src/styles/tokens.css`: colours, type, spacing and motion. Components use these tokens
+  only.
+- `src/three/laptopScene.js`: the 3D laptop.
+- `scripts/og/`: HTML templates for the social preview image and the app icons.
 
-### `npm run build`
+## Chatbot ("Ask my resume")
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+A chat panel where visitors ask about my experience. It answers only from
+`chat/resume.md`, using `meta/muse-ember-1.1:free` on [OpenRouter](https://openrouter.ai).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+GitHub Pages only serves static files, so the OpenRouter key can't live in the page (anyone
+could copy it). Questions go to a small server instead, which adds the resume, calls
+OpenRouter and streams the answer back:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| File | What it is |
+| --- | --- |
+| `chat/resume.md` | What the bot knows. Edit this to change its answers. `<!-- comments -->` are stripped. |
+| `chat/handler.js` | The server logic: input limits, system prompt, OpenRouter call, streaming. |
+| `chat/worker.js`, `chat/wrangler.toml` | The Cloudflare Worker that runs `handler.js` in production. |
+| `src/components/Chat.jsx` | The floating button and panel. |
 
-### `npm run eject`
+**Run it locally**
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+1. Create a key at <https://openrouter.ai/settings/keys>.
+2. `cp .env.example .env` and set `OPENROUTER_API_KEY` in `.env` (git-ignored).
+3. `npm run dev`. The panel talks to `/janabi-protfolio/api/chat`, served by Vite from
+   `handler.js`. Edits to `resume.md` apply to the next question.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+**Put it live** (Cloudflare Workers free plan):
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```bash
+cd chat
+npx wrangler login
+npx wrangler secret put OPENROUTER_API_KEY
+npx wrangler deploy
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+Copy the `https://….workers.dev` URL it prints into `CHAT_API_URL` in `site.config.js`, then
+`npm run deploy`. While `CHAT_API_URL` is empty the built site has no chat button. The
+worker only answers pages on `ALLOWED_ORIGINS` (in `wrangler.toml`); after editing
+`resume.md`, run `npx wrangler deploy` again.
 
-## Learn More
+The worker always uses the one free model and caps each request (12 recent messages,
+1,000 characters each, 1,200 answer tokens), so a leaked worker URL can't run up a bill.
+OpenRouter rate-limits free models per key, though, so a busy day can hit the daily cap;
+visitors then see "try again in a minute". Adding credits to the account raises the cap.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## SEO checklist after deploying
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. Add the site to [Google Search Console](https://search.google.com/search-console) and
+   [Bing Webmaster Tools](https://www.bing.com/webmasters), then submit
+   `https://janabi.github.io/janabi-protfolio/sitemap.xml`. On a project site, crawlers
+   don't read this `robots.txt` (only the one at the domain root), so submitting the
+   sitemap by hand is what gets it found.
+2. Check the structured data with the
+   [Rich Results Test](https://search.google.com/test/rich-results) and the link preview
+   with the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/).
+3. Link the site from your GitHub profile, LinkedIn "Website" field and CV. Links from
+   profiles that already rank for your name are the strongest signal you can add.
+4. For a cleaner URL, rename the repo to `janabi.github.io` or point a custom domain at it,
+   then change `SITE_URL` in `site.config.js`.
