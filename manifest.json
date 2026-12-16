@@ -3,7 +3,6 @@
   "name": "Abdulrahman Al-Janabi · Senior Full-Stack Engineer",
   "description": "Portfolio of Abdulrahman Al-Janabi, senior full-stack software engineer in Calgary, AB.",
   "icons": [
-    { "src": "favicon.svg", "type": "image/svg+xml", "sizes": "any" },
     { "src": "logo192.png", "type": "image/png", "sizes": "192x192" },
     { "src": "logo512.png", "type": "image/png", "sizes": "512x512" }
   ],
