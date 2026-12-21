@@ -45,7 +45,7 @@ Senior Software Engineer with 5+ years of experience designing, building, and sc
 
 ## Projects
 
-- Ask my resume: The chatbot on this portfolio. An LLM (via OpenRouter) answers visitors' questions only from this resume, streamed through a Cloudflare Worker with input limits, plus a "send a message" form protected by Cloudflare Turnstile that emails through Resend. Built with React, Cloudflare Workers, OpenRouter, Turnstile, and Resend.
+- Ask my resume: The chatbot on this portfolio. An LLM (via OpenRouter) answers visitors' questions about Abdulrahman only from this resume, and their general programming and software engineering questions from its own knowledge, streamed through a Cloudflare Worker with input limits, plus a "send a message" form protected by Cloudflare Turnstile that emails through Resend. Built with React, Cloudflare Workers, OpenRouter, Turnstile, and Resend.
 - Laptoptory: Inventory management web application that tracks laptop assignment and return across students and staff, with live status updates. Built with Node.js, Socket.IO, ReactJS, Redux, PostgreSQL, and MongoDB.
 - Git Content App: Multi-source, API-driven search application for photos, videos, and GIFs, featuring user accounts, a full authentication flow, saved favourites, and an optimized relational schema. Built with Node.js, Mustache, PostgreSQL, HTML, CSS, and JavaScript.
 
